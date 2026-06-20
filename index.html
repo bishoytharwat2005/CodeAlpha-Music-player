@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+</head>
+
+<body class="bg-slate-900">
+
+    <div class="container mx-auto h-screen flex justify-center items-center">
+
+        <div class="w-[400px] bg-slate-800 rounded-3xl p-6 shadow-2xl">
+
+            <!-- Header -->
+            <div class="flex justify-between items-center text-white mb-8">
+                <i class="hgi hgi-stroke hgi-rounded hgi-arrow-down-01 text-2xl"></i>
+
+                <h2 class="font-semibold">Now Playing</h2>
+
+                <i class="hgi hgi-stroke hgi-rounded hgi-more-horizontal-circle-01 text-2xl"></i>
+            </div>
+            <!-- Album Cover -->
+            <div class="w-[250px] h-[250px] mx-auto rounded-full overflow-hidden border-4 border-slate-700 shadow-lg">
+
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1000" alt="album cover"
+                    class="w-full h-full object-cover image">
+                
+
+            </div>
+            <!-- Song Info -->
+            <div class="text-center mt-8">
+
+                <h1 id="songTitle" class="text-white text-2xl font-bold">
+                    Song 1
+                </h1>
+
+                <p id="artistName" class="text-slate-400 mt-2">
+                    Artist Name
+                </p>
+
+            </div>
+
+            <!-- Progress -->
+            <div class="mt-8">
+
+                <input id="progress" type="range" value="0" min="0" max="100"
+                    class="w-full accent-green-500 cursor-pointer">
+
+                <div class="flex justify-between text-slate-400 text-sm mt-2">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center items-center gap-8 mt-8 text-white">
+
+                <button id="prevBtn">
+                    <i class="hgi hgi-stroke hgi-rounded hgi-previous text-3xl cursor-pointer"></i>
+                </button>
+
+                <button id="playBtn"
+                    class="w-16 h-16 rounded-full bg-green-500 hover:bg-green-600 flex justify-center items-center text-3xl transition">
+
+                    <i id="playIcon" class="hgi hgi-stroke hgi-rounded hgi-play text-white">
+                    </i>
+
+                </button>
+
+                <button id="nextBtn">
+                    <i class="hgi hgi-stroke hgi-rounded hgi-next text-3xl cursor-pointer"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Audio -->
+    <audio id="audio"></audio>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
