@@ -45,7 +45,7 @@ const artistName = document.querySelector("#artistName");
 
 let currentSong = 0;
 
-// تحميل الأغنية
+
 function loadSong(index) {
     audio.src = songs[index].src;
     songTitle.textContent = songs[index].title;
@@ -61,7 +61,7 @@ function loadSong(index) {
     duration.textContent = "0:00";
 }
 
-// تشغيل الأغنية
+
 function playSong() {
     audio.play();
 
@@ -71,7 +71,7 @@ function playSong() {
     image.style.animation = "spin 8s linear infinite";
 }
 
-// إيقاف الأغنية
+
 function pauseSong() {
     audio.pause();
 
@@ -81,7 +81,7 @@ function pauseSong() {
     image.style.animation = "none";
 }
 
-// تنسيق الوقت
+
 function formatTime(seconds) {
     if (isNaN(seconds)) return "0:00";
 
@@ -91,10 +91,9 @@ function formatTime(seconds) {
     return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
-// أول أغنية
+
 loadSong(currentSong);
 
-// زر التشغيل والإيقاف
 playBtn.addEventListener("click", () => {
     if (audio.paused) {
         playSong();
@@ -103,7 +102,6 @@ playBtn.addEventListener("click", () => {
     }
 });
 
-// الأغنية التالية
 nextBtn.addEventListener("click", () => {
     currentSong++;
 
@@ -115,7 +113,6 @@ nextBtn.addEventListener("click", () => {
     playSong();
 });
 
-// الأغنية السابقة
 prevBtn.addEventListener("click", () => {
     currentSong--;
 
@@ -127,7 +124,7 @@ prevBtn.addEventListener("click", () => {
     playSong();
 });
 
-// تحديث شريط التقدم
+
 audio.addEventListener("timeupdate", () => {
     if (audio.duration) {
         progress.value =
@@ -138,13 +135,13 @@ audio.addEventListener("timeupdate", () => {
         formatTime(audio.currentTime);
 });
 
-// إظهار مدة الأغنية
+
 audio.addEventListener("loadedmetadata", () => {
     duration.textContent =
         formatTime(audio.duration);
 });
 
-// التحكم في شريط التقدم
+
 progress.addEventListener("input", () => {
     if (audio.duration) {
         audio.currentTime =
@@ -152,7 +149,7 @@ progress.addEventListener("input", () => {
     }
 });
 
-// تشغيل الأغنية التالية تلقائياً
+
 audio.addEventListener("ended", () => {
     currentSong++;
 
@@ -164,7 +161,6 @@ audio.addEventListener("ended", () => {
     playSong();
 });
 
-// إضافة Animation للصورة
 const style = document.createElement("style");
 
 style.textContent = `
